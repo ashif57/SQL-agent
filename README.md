@@ -1,98 +1,63 @@
-# 🧠 SQL Agent – NL ↔ SQL ↔ ORM Converter
+# 🧠 SQL Agent – NL ↔ SQL ↔ ORM Converter (React + FastAPI)
 
-SQL Agent is an AI-powered Streamlit web app that:
-- Converts **Natural Language → SQL**
-- Converts **SQL → ORM Code** (Django or SQLAlchemy)
-- Supports **PostgreSQL**, **MySQL**, and **SQLite** dialects
-
-Built with OpenRouter-compatible LLMs like DeepSeek, the app lets you write or understand database logic using everyday language or SQL.
-
----
+This is a web application that converts natural language to SQL, SQL to ORM code, and allows you to talk to your database in natural language. It is a conversion of the original Streamlit application to a React frontend and a FastAPI backend.
 
 ## 🚀 Features
 
-✅ Natural Language to SQL Query Generator  
-✅ SQL to Django ORM / SQLAlchemy Code Converter  
-✅ Dialect Selector (PostgreSQL, MySQL, SQLite)  
-✅ Clean SQL Formatting with `sqlparse`  
-✅ Prompt Injection with Safety Filters (no junk inputs like “hello”)
+- **Natural Language to SQL:** Convert natural language queries to SQL.
+- **SQL to ORM:** Convert SQL queries to Django or SQLAlchemy ORM code.
+- **Talk to DB:** Connect to your PostgreSQL database and query it using natural language.
+- **Modern UI:** A clean and responsive UI built with React and Material-UI.
 
----
+## 🛠️ Tech Stack
+
+- **Frontend:** React, Material-UI, Axios
+- **Backend:** FastAPI, Python, OpenAI, psycopg2, pandas
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Python 3.7+
+- Node.js and npm
+- A PostgreSQL database (for the "Talk to DB" feature)
+
+### Backend Setup
+
+1.  Navigate to the `backend` directory:
+    ```sh
+    cd backend
+    ```
+2.  Install the Python dependencies:
+    ```sh
+    pip install -r requirements.txt
+    ```
+3.  Create a `.env` file and add your OpenAI API key:
+    ```sh
+    echo "OPENAI_API_KEY=your_api_key" > .env
+    ```
+4.  Run the FastAPI server:
+    ```sh
+    uvicorn main:app --reload
+    ```
+    The backend will be running at `http://localhost:8000`.
+
+### Frontend Setup
+
+1.  Navigate to the `frontend` directory:
+    ```sh
+    cd frontend
+    ```
+2.  Install the Node.js dependencies:
+    ```sh
+    npm install
+    ```
+3.  Run the React development server:
+    ```sh
+    npm start
+    ```
+    The frontend will be running at `http://localhost:3000`.
 
 ## 🖼️ Screenshots
 
-### 🔹 Natural Language → SQL
-> _"Show the name and email of users who live in Chennai."_
-
-![NL to SQL Screenshot](screenshots/NL_TO_SQL.png)
-
----
-
-### 🔹 SQL → ORM
-> ```sql
-> SELECT * FROM users WHERE is_active = 1;
-> ```
-
-![SQL to ORM Screenshot](screenshots/SQL_TO_ORM.png)
-
----
-
-### 🔹 Talk to DB
-> _"List the product names and order dates for all orders placed by Alice."_
-
-![Talk to DB Screenshot](screenshots/TALK_TO_DB!.png)
-![Talk to DB Screenshot](screenshots/TALK_TO_DB2.png)
-![Talk to DB Screenshot](screenshots/TALK_TO_DB3.png)
-
-
----
-
-
-## 🗂️ File Structure
-
-sql-agent-nl2sql-orm/
-├── app.py
-├── utils/
-│ ├── llm_handler.py
-│ └── parser_utils.py
-├── prompts/
-│ ├── nl_to_sql.txt
-│ └── sql_to_orm.txt
-├── .env
-├── requirements.txt
-└── README.md
-
----
-
-## 🧪 Sample Inputs
-
-### 🧠 Natural Language → SQL
-
-**Input:**
-Get all users who joined after January 2023
-
-sql
-Copy
-Edit
-**Output:**
-```sql
-SELECT * FROM users WHERE join_date > '2023-01-01';
-🔁 SQL → ORM
-Input:
-
-sql
-Copy
-Edit
-SELECT * FROM users WHERE is_active = 1;
-Output (Django ORM):
-
-python
-
-User.objects.filter(is_active=True)
-
-LLM Model: DeepSeek-Qwen3-8B
-
-UI: Streamlit
-
-SQL Formatter: sqlparse
-
+*Coming soon...*
